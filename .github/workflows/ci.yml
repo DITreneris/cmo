@@ -1,42 +1,27 @@
 name: CI
 
-# GitHub-hosted actions (checkout, setup-node) run on JS runtime; opt into Node 24 until default.
-# https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 
 jobs:
-  lint-and-test:
+  redirects:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests (structure + lint)
-        run: npm test
-
-      - name: Accessibility check (pa11y)
+      - name: vercel.json is redirect-only to promptanatomy.app
         run: |
-          npx serve public -l 3000 &
-          npx wait-on -t 60000 http://127.0.0.1:3000/en/
-          npx pa11y http://127.0.0.1:3000/lt/ --standard WCAG2AA --ignore "warning" --reporter cli -- --no-sandbox
-          npx pa11y http://127.0.0.1:3000/en/ --standard WCAG2AA --ignore "warning" --reporter cli -- --no-sandbox
-          npx pa11y http://127.0.0.1:3000/lt/privatumas.html --standard WCAG2AA --ignore "warning" --reporter cli -- --no-sandbox
-          npx pa11y http://127.0.0.1:3000/en/privacy/ --standard WCAG2AA --ignore "warning" --reporter cli -- --no-sandbox
-        env:
-          CI: true
+          node -e "
+          const c = require('./vercel.json');
+          if (!Array.isArray(c.redirects) || c.redirects.length === 0) throw new Error('no redirects');
+          for (const r of c.redirects) {
+            if (r.statusCode !== 301 || !r.destination.startsWith('https://www.promptanatomy.app/')) {
+              throw new Error('bad redirect: ' + JSON.stringify(r));
+            }
+          }
+          if (c.rewrites || c.crons || c.functions) throw new Error('redirect-only config must not define rewrites, crons or functions');
+          console.log(c.redirects.length + ' redirects ok');
+          "
