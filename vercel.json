@@ -1,85 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PUPPETEER_SKIP_DOWNLOAD=1 npm install",
-  "buildCommand": "REQUIRE_STRIPE_LINKS=1 npm run build",
+  "buildCommand": "echo redirect-only",
+  "outputDirectory": ".",
   "redirects": [
-    { "source": "/", "destination": "/en/", "permanent": false },
-    { "source": "/index.html", "destination": "/en/", "permanent": false },
-    { "source": "/en/privacy.html", "destination": "/en/privacy/", "statusCode": 308 },
-    { "source": "/en/privacy", "destination": "/en/privacy/", "statusCode": 308 },
-    { "source": "/terms.html", "destination": "/terms/", "statusCode": 308 },
-    { "source": "/terms", "destination": "/terms/", "statusCode": 308 },
-    { "source": "/en", "destination": "/en/", "statusCode": 308 },
-    { "source": "/lt", "destination": "/lt/", "statusCode": 308 }
-  ],
-  "rewrites": [
-    { "source": "/en/privacy/", "destination": "/en/privacy.html" },
-    { "source": "/terms/", "destination": "/terms.html" }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
-        { "key": "Origin-Agent-Cluster", "value": "?1" },
-        {
-          "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://*.vercel-insights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://*.vercel-insights.com https://vitals.vercel-insights.com https://api.stripe.com; frame-src https://buy.stripe.com https://js.stripe.com; base-uri 'self'; form-action 'self' https://buy.stripe.com; frame-ancestors 'none'; upgrade-insecure-requests"
-        }
-      ]
-    },
-    {
-      "source": "/api/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
-    },
-    {
-      "source": "/success.html",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
-    },
-    {
-      "source": "/(robots\\.txt|sitemap\\.xml)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
-    },
-    {
-      "source": "/(llms\\.txt|llms-full\\.txt)",
-      "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
-      ]
-    },
-    {
-      "source": "/a9f3c2e1b8d7a6f5e4c3b2a1f0e9d8c7\\.txt",
-      "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/manifest\\.webmanifest",
-      "headers": [
-        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
-      ]
-    },
-    {
-      "source": "/404\\.html",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
-    },
-    {
-      "source": "/(.*\\.(?:css|js|svg|png|jpg|jpeg|webp|woff2))",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
-  ],
-  "crons": [
-    {
-      "path": "/api/fulfillment-followup",
-      "schedule": "0 14 * * *"
-    }
+    { "source": "/(.*)priva(cy|tumas)(.*)", "destination": "https://www.promptanatomy.app/privacy", "statusCode": 301 },
+    { "source": "/terms:rest(.*)", "destination": "https://www.promptanatomy.app/terms", "statusCode": 301 },
+    { "source": "/lt/:path*", "destination": "https://www.promptanatomy.app/playbooks/marketing/lt/", "statusCode": 301 },
+    { "source": "/((?!google7305663b2567346e\\.html$|[0-9a-f]{32}\\.txt$).*)", "destination": "https://www.promptanatomy.app/playbooks/marketing/en/", "statusCode": 301 }
   ]
 }
