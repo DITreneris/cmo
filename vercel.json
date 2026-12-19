@@ -6,7 +6,8 @@
   "redirects": [
     { "source": "/(.*)priva(cy|tumas)(.*)", "destination": "https://www.promptanatomy.app/privacy", "statusCode": 301 },
     { "source": "/terms:rest(.*)", "destination": "https://www.promptanatomy.app/terms", "statusCode": 301 },
-    { "source": "/lt/:path*", "destination": "https://www.promptanatomy.app/playbooks/marketing/lt/", "statusCode": 301 },
+    { "source": "/lt", "destination": "https://www.promptanatomy.app/playbooks/marketing/lt/", "statusCode": 301 },
+    { "source": "/lt/(.*)", "destination": "https://www.promptanatomy.app/playbooks/marketing/lt/", "statusCode": 301 },
     { "source": "/((?!google7305663b2567346e\\.html$|[0-9a-f]{32}\\.txt$).*)", "destination": "https://www.promptanatomy.app/playbooks/marketing/en/", "statusCode": 301 }
   ]
 }
